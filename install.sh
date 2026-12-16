@@ -5,7 +5,7 @@
 #
 # Installs Neovim, the programs its configuration uses, the configuration
 # itself (BenjaminRap/Neovim-Config), its plugins, tree-sitter parsers and
-# Mason language servers.
+# Mason language servers, then the Claude Code CLI.
 #
 # Expects a Debian-based x86_64 container with glibc 2.39 or later (the
 # tree-sitter 0.27 binary needs it) and sudo for the current user.
@@ -66,5 +66,14 @@ fi
 nvim --headless "+Lazy! restore" +qa
 nvim --headless "+lua require('nvim-treesitter').install({ ${TS_PARSERS} }):wait(300000)" +qa
 nvim --headless "+MasonInstall ${MASON_PACKAGES}" +qa
+
+# Claude Code CLI (official native installer, latest version, for the current
+# user in ~/.local/bin). Login happens on the first `claude` run.
+curl -fsSL https://claude.ai/install.sh | bash
+for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
+  if [ -f "$rc" ] && ! grep -qF '# dotfiles: ~/.local/bin' "$rc"; then
+    printf '\n# dotfiles: ~/.local/bin\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$rc"
+  fi
+done
 
 echo "install.sh: done."

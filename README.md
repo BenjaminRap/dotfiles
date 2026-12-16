@@ -19,6 +19,8 @@ after a container rebuild.
 - [Neovim-Config](https://github.com/BenjaminRap/Neovim-Config) in `~/.config/nvim`, its plugins at
   the `lazy-lock.json` versions, tree-sitter parsers (css, html, php, php_only, typescript) and
   Mason language servers (css-lsp, emmet-ls, html-lsp, intelephense, typescript-language-server)
+- Claude Code CLI (latest version, official installer) in `~/.local/bin`, added to the `PATH` in
+  `~/.bashrc` and `~/.zshrc`; run `claude` once to log in
 
 Requirements: Debian-based x86_64 container, glibc 2.39 or later (Debian trixie), root or
 passwordless sudo.
